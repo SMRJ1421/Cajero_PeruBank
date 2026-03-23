@@ -1,38 +1,50 @@
-
+/*
+ * PROYECTO:   Cajero PeruBank
+ * AUTOR:      SEGUIL MARTINEZ RAFAEL JEYSON
+ * FECHA:      22/03/2026
+ * MENSAJE:    Implementación de un cajero.
+ * * ESTRUCTURA DEL CÓDIGO:
+ * 1. Importaciones SQL.
+ * 2. Clases de conexion Oracle.
+ * 2.1. Datos de conexión para ORACLE.
+ * 2.2. Metodo de conexion a la BD.
+ * 2.3. Metodo de desconexion de la BD.
+ * 2.4. Para trabajar con select (CUANDO HAY QUE DEVOLVER REGISTROS).
+ * 2.5. Para trabajar con update, insert, delete (NO DEVUELVEN DATOS).
+ */
 package pe.nuevoperubank;
 
+// ----------------------------
+// --- 1. Importaciones SQL ---
+// ----------------------------
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-/**
- *
- * @author noedida
- */
+// -----------------------------------
+// --- 2. Clases de conexion Oracle ---
+// ------------------------------------
 public class ConexionDB {
-    //declaracion de propiedades    
-    
-   
-    // Datos de conexión para ORACLE
+      
+    // --- 2.1 Datos de conexión para ORACLE. ---
     private String url = "jdbc:oracle:thin:@localhost:1521:xe"; // 'xe' es el estándar en laboratorios
     private String driver = "oracle.jdbc.driver.OracleDriver";
-    private String user = "system"; // Confirma con tu profesor
+    private String user = "system";
     private String password = "12345678"; 
     private Connection conn = null;
     private Statement stmt = null;
     
-    //constructor
+    // constructor
     public ConexionDB(){
     }
     
-    // Metodo de conexion a la BD
+    // --- 2.2 Metodo de conexion a la BD. ---
     public Connection conectar() {
         try {
             Class.forName(driver); 
             conn = DriverManager.getConnection(url, user, password);
-            // Si vas a manejar transacciones manuales, mantén el false
             conn.setAutoCommit(false); 
             System.out.println("Se realizó la conexión a Oracle");
         } catch (ClassNotFoundException e) {
@@ -44,7 +56,7 @@ public class ConexionDB {
         }
         return conn;
     }
-    //Metodo de desconexion de la BD
+    // --- 2.3 Metodo de desconexion de la BD. ---
     public void desconectar() {
         try {
             conn.close();
@@ -53,7 +65,7 @@ public class ConexionDB {
             System.out.println("Error cerrando la conexion, verifique: " + e.getMessage());
         }
     }  
-    //Para trabajar con select (CUANDO HAY QUE DEVOLVER REGISTROS)
+    // --- 2.4 Para trabajar con select (CUANDO HAY QUE DEVOLVER REGISTROS). ---
     public ResultSet ejecutarConsulta(String sqlconsulta) {
         ResultSet resultado = null;
         try {
@@ -64,7 +76,7 @@ public class ConexionDB {
         }
         return resultado;
     }
-    // Para trabajar con update, insert, delete (NO DEVUELVEN DATOS)
+    // --- 2.5 Para trabajar con update, insert, delete (NO DEVUELVEN DATOS). ---
     public boolean ejecutarConsultaRaw(String sqlconsulta) {
         boolean resultado = false;
         try {
@@ -77,7 +89,7 @@ public class ConexionDB {
             }
         } catch (Exception e) {
             try {
-                conn.rollback(); // Si algo falla, deshacemos para no bloquear la tabla
+                conn.rollback();
             } catch (SQLException ex) {
                 System.out.println("Error en rollback: " + ex.getMessage());
             }

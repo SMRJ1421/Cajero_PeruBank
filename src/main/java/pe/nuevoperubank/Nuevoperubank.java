@@ -1,17 +1,27 @@
 /*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * PROYECTO:   Cajero PeruBank
+ * AUTOR:      SEGUIL MARTINEZ RAFAEL JEYSON
+ * FECHA:      22/03/2026
+ * MENSAJE:    Implementación de un cajero.
+ * * ESTRUCTURA DEL CÓDIGO:
+ * 1. Importacion SQL.
+ * 2. Clases de Nuevoperubank.
+ * 2.1. Main principal de Perubank.
+ * 2.2. Propiedades del cajero PeruBank.
  */
 package pe.nuevoperubank;
 
+// ---------------------------
+// --- 1. Importacion SQL ---
+// ---------------------------
 import java.sql.Connection;
 import java.sql.ResultSet;
 
-/**
- *
- * @author Alumno-ETI
- */
+// ----------------------------------
+// --- 2. Clases de Nuevoperubank ---
+// ----------------------------------
 public class Nuevoperubank {
-
+    // --- 2.1 Main principal de Perubank. ---
     public static void main(String[] args) {
         /*RepartirDinero repartirdinero = new RepartirDinero();
         if (repartirdinero.RepartirDineroActualizar(130,false)) {
@@ -22,7 +32,7 @@ public class Nuevoperubank {
         } else {
             System.out.println("No se pudo distribuir.");
         }*/
-
+        // --- 2.2 Propiedades. ---
         frmCajero frmcajero = new frmCajero();
         frmcajero.setSize(490, 510);
         frmcajero.setLocationRelativeTo(null);
